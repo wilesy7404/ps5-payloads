@@ -1,0 +1,13 @@
+{
+  "name": "Colton's PS5 Payloads",
+  "payloads": [
+    {
+      "name": "Elf Arsenal",
+      "filename": "elf-arsenal.elf",
+      "url": "https://github.com/aloksaurabh/elf-arsenal/releases/download/v1.6.21/elf-arsenal.elf",
+      "description": "All-in-one PS5 homebrew utility. One ELF for cheats, saves, FTP, and a web UI.",
+      "version": "v1.6.21",
+      "checksum": "cec800889364e4e8a4586989f27a1e31717b3b384683386b88deef9c78bc50dd"
+    }
+  ]
+}

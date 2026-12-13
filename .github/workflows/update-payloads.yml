@@ -1,0 +1,50 @@
+name: Update payloads
+
+on:
+  schedule:
+    # Every 3 hours. GitHub may delay scheduled runs during busy periods.
+    - cron: "0 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-payloads
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+
+      - name: Update payloads.json
+        id: update
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/update_payloads.py
+
+      - name: Commit catalog updates
+        if: always() && steps.update.outputs.changed == 'true'
+        run: |
+          set -eu
+          python3 scripts/update_payloads.py --validate-only --catalog payloads.json
+          if git diff --quiet -- payloads.json; then
+            echo "No catalog diff to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- payloads.json
+          git commit -m "Update payload catalog from latest releases"
+          git push origin HEAD:main
+
+      - name: Fail when a source could not be refreshed
+        if: always() && steps.update.outcome == 'failure'
+        run: exit 1
