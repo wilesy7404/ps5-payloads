@@ -1,0 +1,12 @@
+{
+  "sources": [
+    {
+      "repo": "aloksaurabh/elf-arsenal",
+      "name": "Elf Arsenal",
+      "filename": "elf-arsenal.elf",
+      "asset": "elf-arsenal.elf",
+      "asset_pattern": "elf-arsenal*.elf",
+      "description": "All-in-one PS5 homebrew utility. One ELF for cheats, saves, FTP, and a web UI."
+    }
+  ]
+}
